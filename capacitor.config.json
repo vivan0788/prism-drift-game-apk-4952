@@ -1,0 +1,9 @@
+{
+  "appId": "com.vivanx.myapp",
+  "appName": "VivanX App",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "backgroundColor": "#0f172a"
+  }
+}
