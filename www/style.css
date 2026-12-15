@@ -1,0 +1,477 @@
+/* =====================================================================
+           100% SELF-CONTAINED CSS (No External Fonts or Tailwind CDN Needed)
+           ===================================================================== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #050611;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            color: #ffffff;
+        }
+
+        #game-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            z-index: 1;
+            touch-action: none;
+        }
+
+        /* Top HUD Bar */
+        #hud-top {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 10;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 14px 18px;
+            pointer-events: none;
+            gap: 12px;
+        }
+
+        .hud-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            pointer-events: auto;
+        }
+
+        .glass-pill {
+            background: rgba(10, 14, 30, 0.78);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 14px;
+            padding: 8px 14px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+        }
+
+        .hud-label {
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #94a3b8;
+            display: block;
+        }
+
+        .hud-value {
+            font-size: 20px;
+            font-weight: 900;
+            letter-spacing: 0.04em;
+            font-variant-numeric: tabular-nums;
+            line-height: 1.15;
+        }
+
+        .hud-btn {
+            background: rgba(15, 20, 42, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: #f8fafc;
+            border-radius: 12px;
+            padding: 9px 13px;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            cursor: pointer;
+            transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+        }
+
+        .hud-btn:hover {
+            border-color: #00f3ff;
+            background: rgba(0, 243, 255, 0.14);
+        }
+
+        .hud-btn:active {
+            transform: scale(0.94);
+        }
+
+        /* Phase & Gravity Status Pill */
+        #status-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+        }
+
+        .phase-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #00f3ff;
+            box-shadow: 0 0 12px #00f3ff;
+            transition: background 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        /* Mobile / Quick Touch Controls at Bottom */
+        #touch-controls {
+            position: fixed;
+            bottom: 18px;
+            left: 16px;
+            right: 16px;
+            z-index: 15;
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            pointer-events: none;
+        }
+
+        .action-btn {
+            pointer-events: auto;
+            flex: 1;
+            max-width: 180px;
+            padding: 16px 14px;
+            border-radius: 18px;
+            font-size: 14px;
+            font-weight: 900;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            color: #fff;
+            background: rgba(10, 15, 34, 0.82);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        .action-btn:active {
+            transform: scale(0.95);
+        }
+
+        #btn-touch-flip {
+            border-color: rgba(250, 204, 21, 0.65);
+            color: #fde047;
+        }
+
+        #btn-touch-phase {
+            border-color: rgba(0, 243, 255, 0.75);
+            color: #00f3ff;
+        }
+
+        /* Center Overlays (Start & Game Over) */
+        .overlay-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            background: rgba(5, 6, 17, 0.62);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .modal-card {
+            width: 100%;
+            max-width: 470px;
+            background: linear-gradient(160deg, rgba(14, 19, 40, 0.94), rgba(7, 10, 24, 0.96));
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 26px;
+            padding: 28px 24px;
+            text-align: center;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 40px rgba(0, 243, 255, 0.12);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .top-accent {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #00f3ff, #ff00aa, #facc15);
+        }
+
+        .game-title {
+            font-size: clamp(28px, 6vw, 40px);
+            font-weight: 900;
+            letter-spacing: 0.12em;
+            background: linear-gradient(90deg, #ffffff 15%, #00f3ff 55%, #ff00aa 95%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 6px;
+        }
+
+        .game-subtitle {
+            font-size: 13px;
+            color: #cbd5e1;
+            margin-bottom: 20px;
+            line-height: 1.45;
+        }
+
+        .controls-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 22px;
+        }
+
+        .control-box {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 14px;
+            padding: 10px 6px;
+        }
+
+        .control-key {
+            display: block;
+            font-size: 11px;
+            font-weight: 900;
+            color: #00f3ff;
+            margin-bottom: 4px;
+            letter-spacing: 0.04em;
+        }
+
+        .control-desc {
+            font-size: 11px;
+            color: #cbd5e1;
+            line-height: 1.3;
+        }
+
+        .primary-btn {
+            width: 100%;
+            padding: 16px 20px;
+            border: none;
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: 900;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #040714;
+            background: linear-gradient(90deg, #00f3ff, #38bdf8);
+            box-shadow: 0 0 28px rgba(0, 243, 255, 0.45);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.15s ease;
+            touch-action: manipulation;
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 0 36px rgba(0, 243, 255, 0.7);
+        }
+
+        .primary-btn:active {
+            transform: scale(0.97);
+        }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 18px 0 22px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 14px;
+            padding: 10px 8px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* Safe Error Banner Fallback */
+        #error-banner {
+            position: fixed;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 9999;
+            background: #991b1b;
+            color: #fff;
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            display: none;
+            max-width: 92vw;
+        }
+
+        /* =====================================================================
+           ANIMATED SPLASH SCREEN & CUSTOM APP LOGO
+           ===================================================================== */
+        #screen-splash {
+            position: fixed;
+            inset: 0;
+            z-index: 120;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: radial-gradient(circle at 50% 45%, rgba(12, 18, 42, 0.94), rgba(4, 6, 16, 0.98));
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        #screen-splash.fade-out {
+            opacity: 0;
+            transform: scale(1.04);
+            pointer-events: none;
+        }
+
+        .splash-logo-wrap {
+            position: relative;
+            width: 132px;
+            height: 132px;
+            margin-bottom: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: logoFloat 2.4s ease-in-out infinite;
+        }
+
+        .splash-logo-aura {
+            position: absolute;
+            inset: -14px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, #00f3ff, #ff00aa, #facc15, #00f3ff);
+            filter: blur(20px);
+            opacity: 0.42;
+            animation: auraSpin 5s linear infinite;
+        }
+
+        .splash-logo-svg {
+            position: relative;
+            z-index: 2;
+            width: 124px;
+            height: 124px;
+            filter: drop-shadow(0 10px 25px rgba(0, 243, 255, 0.35));
+        }
+
+        .splash-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: #00f3ff;
+            background: rgba(0, 243, 255, 0.1);
+            border: 1px solid rgba(0, 243, 255, 0.32);
+            margin-bottom: 10px;
+        }
+
+        .splash-brand {
+            font-size: clamp(32px, 7vw, 46px);
+            font-weight: 900;
+            letter-spacing: 0.16em;
+            background: linear-gradient(90deg, #ffffff 10%, #00f3ff 50%, #ff00aa 90%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .splash-loader-box {
+            width: 100%;
+            max-width: 300px;
+        }
+
+        .splash-progress-track {
+            width: 100%;
+            height: 7px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 999px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 10px;
+        }
+
+        .splash-progress-fill {
+            width: 0%;
+            height: 100%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #00f3ff, #ff00aa, #facc15);
+            box-shadow: 0 0 14px rgba(0, 243, 255, 0.7);
+            will-change: width;
+        }
+
+        .splash-meta-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            color: #94a3b8;
+        }
+
+        #splash-percent {
+            color: #00f3ff;
+            font-variant-numeric: tabular-nums;
+        }
+
+        #btn-splash-skip {
+            margin-top: 26px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: #cbd5e1;
+            padding: 8px 18px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+        }
+
+        #btn-splash-skip:hover {
+            background: rgba(0, 243, 255, 0.15);
+            border-color: #00f3ff;
+            color: #ffffff;
+        }
+
+        .menu-logo-mini {
+            width: 56px;
+            height: 56px;
+            margin: 0 auto 10px;
+            display: block;
+            filter: drop-shadow(0 0 14px rgba(0, 243, 255, 0.4));
+        }
+
+        @keyframes logoFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+
+        @keyframes auraSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            #touch-controls.active {
+                display: flex;
+            }
+            .hud-value {
+                font-size: 17px;
+            }
+        }
