@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>VivanX App</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+<!-- Animated Startup Splash Screen with Custom Vector App Logo -->
+    <div id="screen-splash" role="dialog" aria-label="PRISM DRIFT Loading Splash Screen">
+        <div class="splash-logo-wrap">
+            <div class="splash-logo-aura"></div>
+            <svg class="splash-logo-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="prismGrad" x1="12" y1="10" x2="108" y2="110" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#00f3ff"/>
+                        <stop offset="52%" stop-color="#ff00aa"/>
+                        <stop offset="100%" stop-color="#facc15"/>
+                    </linearGradient>
+                    <radialGradient id="ballCoreGrad" cx="42%" cy="38%" r="58%">
+                        <stop offset="0%" stop-color="#ffffff"/>
+                        <stop offset="65%" stop-color="#cbd5e1"/>
+                        <stop offset="100%" stop-color="#334155"/>
+                    </radialGradient>
+                </defs>
+
+                <!-- Outer Neon Hexagon Prism Frame -->
+                <polygon points="60,6 108,33 108,87 60,114 12,87 12,33" fill="#080d21" stroke="url(#prismGrad)" stroke-width="4.5" stroke-linejoin="round"/>
+                <!-- Inner Kinetic Accent Ring -->
+                <polygon points="60,16 99,38 99,82 60,104 21,82 21,38" stroke="rgba(0,243,255,0.28)" stroke-width="1.5" stroke-dasharray="6 4"/>
+
+                <!-- Left & Right Speed Drift Streaks -->
+                <path d="M18 52 L34 52 M15 60 L31 60 M18 68 L34 68" stroke="#00f3ff" stroke-width="2.6" stroke-linecap="round"/>
+                <path d="M86 52 L102 52 M89 60 L105 60 M86 68 L102 68" stroke="#ff00aa" stroke-width="2.6" stroke-linecap="round"/>
+
+                <!-- Central 3D Football Sphere -->
+                <circle cx="60" cy="60" r="24" fill="url(#ballCoreGrad)" stroke="#00f3ff" stroke-width="2.5"/>
+
+                <!-- Classic Football Pentagon Patches -->
+                <polygon points="60,50 69.5,56.9 65.9,68.1 54.1,68.1 50.5,56.9" fill="#0f172a" stroke="#00f3ff" stroke-width="1.2"/>
+                <polygon points="60,36 66,41 60,46 54,41" fill="#0f172a"/>
+                <polygon points="82,53 77,60 72,54 76,47" fill="#0f172a"/>
+                <polygon points="38,53 44,47 48,54 43,60" fill="#0f172a"/>
+                <polygon points="48,79 44,71 52,70 55,78" fill="#0f172a"/>
+                <polygon points="72,79 65,78 68,70 76,71" fill="#0f172a"/>
+            </svg>
+        </div>
+
+        <span class="splash-badge">KINETIC 3D ENGINE</span>
+        <div class="splash-brand">PRISM DRIFT</div>
+
+        <div class="splash-loader-box">
+            <div class="splash-progress-track">
+                <div id="splash-progress-fill" class="splash-progress-fill"></div>
+            </div>
+            <div class="splash-meta-row">
+                <span id="splash-status">INITIALIZING 3D ENGINE...</span>
+                <span id="splash-percent">0%</span>
+            </div>
+        </div>
+
+        <button id="btn-splash-skip" type="button">SKIP INTRO ›</button>
+    </div>
+
+    <!-- Main 3D Perspective Canvas -->
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Top Heads-Up Display -->
+    <header id="hud-top">
+        <div class="hud-group">
+            <div class="glass-pill">
+                <span class="hud-label">Score</span>
+                <span id="hud-score" class="hud-value">0</span>
+            </div>
+            <div class="glass-pill">
+                <span class="hud-label">Best</span>
+                <span id="hud-best" class="hud-value" style="color:#facc15;">0</span>
+            </div>
+            <div class="glass-pill">
+                <span class="hud-label">Combo</span>
+                <span id="hud-combo" class="hud-value" style="color:#00f3ff;">x1</span>
+            </div>
+        </div>
+
+        <div class="hud-group">
+            <div id="status-badge" class="glass-pill">
+                <span id="phase-dot" class="phase-dot"></span>
+                <span id="phase-text">CYAN PHASE</span>
+            </div>
+            <div class="glass-pill" style="text-align:right;">
+                <span class="hud-label">Performance</span>
+                <span id="hud-fps" class="hud-value" style="font-size:13px;color:#4ade80;">60 FPS · 16.6ms</span>
+            </div>
+            <button id="btn-mute" type="button" class="hud-btn" aria-label="Toggle Sound">🔊 SFX</button>
+        </div>
+    </header>
+
+    <!-- Touch Action Buttons for Mobile/Tablet -->
+    <div id="touch-controls">
+        <button id="btn-touch-flip" type="button" class="action-btn">⇅ FLIP GRAVITY</button>
+        <button id="btn-touch-phase" type="button" class="action-btn">◈ PHASE SHIFT</button>
+    </div>
+
+    <!-- Start Menu Overlay -->
+    <div id="screen-start" class="overlay-screen hidden">
+        <div class="modal-card">
+            <div class="top-accent"></div>
+            <svg class="menu-logo-mini" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <polygon points="60,6 108,33 108,87 60,114 12,87 12,33" fill="#080d21" stroke="#00f3ff" stroke-width="5" stroke-linejoin="round"/>
+                <circle cx="60" cy="60" r="24" fill="#e2e8f0" stroke="#ff00aa" stroke-width="3"/>
+                <polygon points="60,50 69.5,56.9 65.9,68.1 54.1,68.1 50.5,56.9" fill="#0f172a"/>
+            </svg>
+            <h1 class="game-title">PRISM DRIFT</h1>
+            <p class="game-subtitle">
+                3D Football Kinetic Runner · Zero-Lag Engine<br>
+                Match your football's <strong>Phase Color</strong> to pass energy walls, flip gravity, and collect Prism Orbs!
+            </p>
+
+            <div class="controls-grid">
+                <div class="control-box">
+                    <span class="control-key">A / D · DRAG</span>
+                    <span class="control-desc">Steer Football Left / Right</span>
+                </div>
+                <div class="control-box">
+                    <span class="control-key">W / SPACE</span>
+                    <span class="control-desc">Flip Floor / Ceiling Gravity</span>
+                </div>
+                <div class="control-box">
+                    <span class="control-key">SHIFT / TAP</span>
+                    <span class="control-desc">Switch Cyan ↔ Magenta</span>
+                </div>
+            </div>
+
+            <button id="btn-start" type="button" class="primary-btn">LAUNCH DRIFT</button>
+        </div>
+    </div>
+
+    <!-- Game Over Overlay -->
+    <div id="screen-gameover" class="overlay-screen hidden">
+        <div class="modal-card">
+            <div class="top-accent" style="background:linear-gradient(90deg,#ff00aa,#facc15);"></div>
+            <h2 class="game-title" style="font-size:30px;">IMPACT DETECTED</h2>
+            <p id="gameover-reason" class="game-subtitle">Your football collided with an unmatched barrier.</p>
+
+            <div class="stats-row">
+                <div class="stat-card">
+                    <span class="hud-label">Score</span>
+                    <span id="final-score" class="hud-value">0</span>
+                </div>
+                <div class="stat-card">
+                    <span class="hud-label">Best</span>
+                    <span id="final-best" class="hud-value" style="color:#facc15;">0</span>
+                </div>
+                <div class="stat-card">
+                    <span class="hud-label">Orbs</span>
+                    <span id="final-orbs" class="hud-value" style="color:#00f3ff;">0</span>
+                </div>
+            </div>
+
+            <button id="btn-restart" type="button" class="primary-btn">INSTANT RETRY (SPACE)</button>
+        </div>
+    </div>
+
+    <!-- Fallback Error Banner -->
+    <div id="error-banner"></div>
+
+    <script src="game.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
